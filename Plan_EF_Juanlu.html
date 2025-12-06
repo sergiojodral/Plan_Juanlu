@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Programa Fuerza 6 semanas – IES Marqués de Comares</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #020617;
+      --card: #020617;
+      --accent: #22c55e;
+      --accent-soft: rgba(34,197,94,0.12);
+      --accent-strong: #16a34a;
+      --accent-alt: #38bdf8;
+      --danger: #ef4444;
+      --border: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background:
+        radial-gradient(circle at top, #0ea5e9 0, transparent 45%),
+        radial-gradient(circle at bottom, #22c55e20 0, #020617 60%);
+      color: var(--text);
+      padding: 12px;
+    }
+
+    .layout {
+      max-width: 560px;
+      margin: 0 auto 24px;
+    }
+
+    header {
+      margin-bottom: 16px;
+      padding-bottom: 6px;
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    header h1 span.logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 30% 30%, #facc15, #ea580c);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      box-shadow: 0 0 25px rgba(250, 204, 21, 0.55);
+      border: 2px solid rgba(15,23,42,0.9);
+    }
+
+    header p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      font-size: 0.75rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.3);
+      background: radial-gradient(circle at top, rgba(56,189,248,0.18), rgba(15,23,42,0.95));
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .chip strong { color: var(--accent-alt); }
+
+    .card {
+      background:
+        radial-gradient(circle at top left, rgba(56,189,248,0.14), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(34,197,94,0.12), #020617);
+      border-radius: 16px;
+      border: 1px solid rgba(51,65,85,0.9);
+      padding: 11px 11px 10px;
+      margin-bottom: 12px;
+      box-shadow:
+        0 18px 40px rgba(15,23,42,0.9),
+        0 0 0 1px rgba(15,23,42,0.9);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.1s ease-out, box-shadow 0.1s ease-out, border-color 0.1s ease-out;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56,189,248,0.8);
+      box-shadow:
+        0 22px 50px rgba(15,23,42,0.95),
+        0 0 0 1px rgba(30,64,175,0.7);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .section-header h2 {
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-header h2::before {
+      content: "★";
+      font-size: 0.85rem;
+      color: var(--accent-alt);
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(56,189,248,0.18), rgba(34,197,94,0.16));
+      color: #e0f2fe;
+      border: 1px solid rgba(56,189,248,0.6);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .muted { font-size: 0.78rem; color: var(--muted); }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      margin-bottom: 3px;
+      color: var(--muted);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 7px 8px;
+      font-size: 0.83rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      outline: none;
+      background: rgba(15,23,42,0.95);
+      color: var(--text);
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent-alt);
+      box-shadow: 0 0 0 1px rgba(56,189,248,0.5);
+      background: #020617;
+    }
+
+    .row { display: flex; flex-direction: column; gap: 7px; margin-top: 4px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    @media (max-width: 480px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      border: none;
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--accent-alt), var(--accent-strong));
+      color: #0b1120;
+      flex: 1;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      box-shadow: 0 10px 22px rgba(56,189,248,0.35);
+      transition: transform 0.08s ease-out, box-shadow 0.08s ease-out, filter 0.08s ease-out;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 26px rgba(56,189,248,0.45);
+      filter: brightness(1.05);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+      box-shadow: 0 7px 16px rgba(56,189,248,0.3);
+      filter: brightness(0.97);
+    }
+
+    .btn-secondary {
+      background: rgba(15,23,42,0.9);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      box-shadow: none;
+      flex: initial;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(55,65,81,0.85);
+      background: rgba(15,23,42,0.9);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .pill strong {
+      color: var(--accent-alt);
+    }
+
+    .profile-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+      font-size: 0.75rem;
+    }
+
+    .profile-chip {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px dashed rgba(75,85,99,0.95);
+      background: rgba(15,23,42,0.92);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .profile-chip strong {
+      color: #e5e7eb;
+    }
+
+    .config-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+
+    @media (max-width: 480px) {
+      .config-row { grid-template-columns: 1fr; }
+    }
+
+    .plan-summary {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .exercise-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      margin-top: 6px;
+    }
+
+    .exercise-table th,
+    .exercise-table td {
+      border-bottom: 1px solid rgba(30,64,175,0.6);
+      padding: 4px 3px;
+      text-align: left;
+    }
+
+    .exercise-table th {
+      font-weight: 500;
+      color: var(--muted);
+      background: rgba(15,23,42,0.9);
+    }
+
+    .exercise-table td:first-child { width: 52%; }
+
+    .exercise-name {
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .exercise-section-row td {
+      font-size: 0.75rem;
+      color: var(--accent-alt);
+      padding-top: 6px;
+      border-bottom-color: rgba(37,99,235,0.6);
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .range-row input[type="range"] { flex: 1; }
+
+    .range-row span {
+      font-size: 0.78rem;
+      width: 26px;
+      text-align: right;
+      color: var(--muted);
+    }
+
+    .log-list {
+      margin-top: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 5px;
+      background: rgba(15,23,42,0.95);
+      font-size: 0.78rem;
+    }
+
+    .log-item {
+      padding: 5px 3px;
+      border-bottom: 1px solid rgba(31,41,55,0.95);
+      cursor: pointer;
+    }
+
+    .log-item:last-child { border-bottom: none; }
+
+    .log-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+      font-weight: 500;
+    }
+
+    .log-meta {
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .log-detail {
+      margin-top: 4px;
+      padding-top: 4px;
+      border-top: 1px dashed rgba(55,65,81,0.95);
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .log-detail-title {
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .log-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 7px;
+      margin-bottom: 2px;
+      gap: 6px;
+    }
+
+    .progress-wrapper {
+      margin-top: 4px;
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .progress-bar {
+      margin-top: 3px;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      overflow: hidden;
+      border: 1px solid rgba(31,41,55,0.95);
+    }
+
+    .progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #22c55e, #38bdf8);
+      transition: width 0.25s ease-out;
+    }
+
+    footer {
+      max-width: 560px;
+      margin: 0 auto;
+      padding-top: 8px;
+      border-top: 1px solid rgba(15,23,42,0.98);
+      font-size: 0.73rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    footer span:last-child { color: var(--accent-alt); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <header>
+      <h1>
+        <span class="logo">💪</span>
+        Fuerza 6 semanas · IES Marqués de Comares
+      </h1>
+      <p>
+        Pruebas iniciales → entreno de fuerza voluntario → pruebas finales → ves si has mejorado.
+      </p>
+      <div class="chips">
+        <span class="chip">👤 <strong>Alumno:</strong> <span id="hdr-nombre">—</span></span>
+        <span class="chip">🏫 <strong>Curso:</strong> <span id="hdr-curso">—</span></span>
+        <span class="chip">📊 <strong>Estado:</strong> <span id="hdr-estado">falta pruebas iniciales</span></span>
+      </div>
+    </header>
+
+    <!-- 1. DATOS DEL ALUMNO -->
+    <section class="card">
+      <div class="section-header">
+        <h2>1. Datos del alumno</h2>
+        <span class="badge">Se guarda solo</span>
+      </div>
+      <p class="muted">Solo se rellena una vez en tu móvil. Sirve para identificar tus datos.</p>
+
+      <div class="row">
+        <div class="grid-2">
+          <div>
+            <label for="alumno-nombre">Nombre / iniciales</label>
+            <input id="alumno-nombre" type="text" placeholder="Ej: A. Pérez" />
+          </div>
+          <div>
+            <label for="alumno-curso">Curso / grupo</label>
+            <input id="alumno-curso" type="text" placeholder="Ej: 4º ESO B" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="alumno-sexo">Sexo (opcional)</label>
+            <select id="alumno-sexo">
+              <option value="">Prefiero no decirlo</option>
+              <option value="m">Masculino</option>
+              <option value="f">Femenino</option>
+            </select>
+          </div>
+          <div>
+            <label for="alumno-deporte">Deporte principal (si haces)</label>
+            <input id="alumno-deporte" type="text" placeholder="Fútbol, baile, ninguno..." />
+          </div>
+        </div>
+
+        <div class="profile-chips">
+          <span class="profile-chip">👤 <strong id="chip-nombre">—</strong></span>
+          <span class="profile-chip">🏫 <strong id="chip-curso">—</strong></span>
+          <span class="profile-chip">⚽ Deporte: <strong id="chip-deporte">—</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PRUEBAS INICIALES -->
+    <section class="card">
+      <div class="section-header">
+        <h2>2. Pruebas iniciales (semana 0)</h2>
+        <span class="badge">Antes de empezar</span>
+      </div>
+      <p class="muted">
+        Rellena las marcas del día de pruebas en clase. Luego se comparan con las finales.
+      </p>
+
+      <form id="form-pruebas-iniciales" class="row">
+        <div>
+          <label for="pi-fecha">Fecha pruebas iniciales</label>
+          <input id="pi-fecha" type="date" />
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="pi-flexiones">Flexiones máximas (rep)</label>
+            <input id="pi-flexiones" type="number" min="0" />
+          </div>
+          <div>
+            <label for="pi-sentadillas">Sentadillas en 30&quot; (rep)</label>
+            <input id="pi-sentadillas" type="number" min="0" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="pi-plancha">Plancha isométrica (s)</label>
+            <input id="pi-plancha" type="number" min="0" />
+          </div>
+          <div>
+            <label for="pi-salto">Salto horizontal (cm)</label>
+            <input id="pi-salto" type="number" min="0" />
+          </div>
+        </div>
+
+        <button class="btn" type="submit">Guardar pruebas iniciales</button>
+      </form>
+    </section>
+
+    <!-- 3. SESIÓN DE FUERZA VOLUNTARIA -->
+    <section class="card">
+      <div class="section-header">
+        <h2>3. Sesión de fuerza voluntaria</h2>
+        <span class="badge">Trabajo 6 semanas</span>
+      </div>
+      <p class="muted">
+        Elige tipo de sesión y nivel. Se generarán ejercicios aleatorios dentro de ese tipo.
+      </p>
+
+      <div class="row">
+        <div class="config-row">
+          <div>
+            <label for="sesion-tipo">Tipo de sesión</label>
+            <select id="sesion-tipo">
+              <option value="A">Sesión A – Empuje / tronco superior</option>
+              <option value="B">Sesión B – Piernas / core</option>
+              <option value="C">Sesión C – Tirón / cuerpo completo</option>
+            </select>
+          </div>
+          <div>
+            <label for="sesion-nivel">Nivel</label>
+            <select id="sesion-nivel">
+              <option value="basico">Básico (empezando)</option>
+              <option value="medio" selected>Medio</option>
+              <option value="avanzado">Alto</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" type="button" id="btn-generar-sesion">
+            Generar sesión aleatoria de hoy
+          </button>
+        </div>
+
+        <div class="pill-row">
+          <span class="pill">📅 Hoy: <strong id="hoy-fecha"></strong></span>
+          <span class="pill">🎯 Objetivo: <strong>3 sesiones/semana</strong></span>
+          <span class="pill">✅ Hechas: <strong id="resumen-sesiones-6s">0 sesiones en 6 semanas</strong></span>
+        </div>
+
+        <div class="progress-wrapper">
+          <span>Progreso estimado (0–18 sesiones):</span>
+          <div class="progress-bar">
+            <div class="progress-bar-inner" id="progreso-barra"></div>
+          </div>
+        </div>
+
+        <p class="plan-summary" id="plan-resumen">
+          Elige arriba la sesión y pulsa “Generar sesión aleatoria de hoy”.
+        </p>
+
+        <div id="plan-contenido"></div>
+      </div>
+    </section>
+
+    <!-- 4. REGISTRAR SESIÓN -->
+    <section class="card">
+      <div class="section-header">
+        <h2>4. Registrar sesión</h2>
+        <span class="badge">Constancia</span>
+      </div>
+      <p class="muted">
+        Solo cuenta si realmente la has hecho. RPE = esfuerzo de 1 (muy fácil) a 10 (máximo).
+      </p>
+
+      <form id="form-sesion" class="row">
+        <div class="grid-2">
+          <div>
+            <label>Energía inicial (1–10)</label>
+            <div class="range-row">
+              <input id="sesion-energia" type="range" min="1" max="10" value="6" />
+              <span id="sesion-energia-valor">6</span>
+            </div>
+          </div>
+          <div>
+            <label>Esfuerzo percibido RPE (1–10)</label>
+            <div class="range-row">
+              <input id="sesion-rpe" type="range" min="1" max="10" value="7" />
+              <span id="sesion-rpe-valor">7</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label for="sesion-cumplimiento">Cumplimiento</label>
+          <select id="sesion-cumplimiento">
+            <option value="completo">He hecho toda la sesión</option>
+            <option value="parcial">He hecho la mayor parte</option>
+            <option value="ligero">He hecho algo muy ligero</option>
+            <option value="no-entreno">Hoy no he entrenado</option>
+          </select>
+        </div>
+
+        <button class="btn" type="submit">Guardar sesión de hoy</button>
+      </form>
+
+      <div class="log-header-row">
+        <strong style="font-size:0.8rem;">Sesiones registradas (últimas 6 semanas)</strong>
+        <button
+          class="btn-secondary"
+          type="button"
+          id="btn-reset-sesiones"
+          style="font-size:0.7rem;padding:4px 8px;"
+        >
+          Reset sesiones
+        </button>
+      </div>
+
+      <div class="log-list" id="log-list">
+        <div class="muted">Sin sesiones aún. Empieza esta semana.</div>
+      </div>
+    </section>
+
+    <!-- 5. PRUEBAS FINALES Y COMPARATIVA -->
+    <section class="card">
+      <div class="section-header">
+        <h2>5. Pruebas finales (semana 6–8)</h2>
+        <span class="badge">Ver mejoras</span>
+      </div>
+      <p class="muted">
+        Cuando hagáis las pruebas finales, rellena aquí. Se calcula el cambio respecto al inicio.
+      </p>
+
+      <form id="form-pruebas-finales" class="row">
+        <div>
+          <label for="pf-fecha">Fecha pruebas finales</label>
+          <input id="pf-fecha" type="date" />
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="pf-flexiones">Flexiones máximas (rep)</label>
+            <input id="pf-flexiones" type="number" min="0" />
+          </div>
+          <div>
+            <label for="pf-sentadillas">Sentadillas en 30&quot; (rep)</label>
+            <input id="pf-sentadillas" type="number" min="0" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="pf-plancha">Plancha isométrica (s)</label>
+            <input id="pf-plancha" type="number" min="0" />
+          </div>
+          <div>
+            <label for="pf-salto">Salto horizontal (cm)</label>
+            <input id="pf-salto" type="number" min="0" />
+          </div>
+        </div>
+
+        <button class="btn" type="submit">Guardar pruebas finales y ver comparativa</button>
+      </form>
+
+      <div class="log-header-row" style="margin-top:8px;">
+        <strong style="font-size:0.8rem;">Comparativa inicial vs final</strong>
+      </div>
+
+      <div class="log-list" id="comparativa-list">
+        <div class="muted">Cuando tengas iniciales y finales se mostrará aquí la evolución.</div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <span>El objetivo no es ser el mejor de la clase, es mejorar tus propios datos.</span>
+    <span>En 6 semanas se nota si has sido constante.</span>
+  </footer>
+
+  <script>
+    // ===== CLAVES LOCALSTORAGE =====
+    const KEY_ALUMNO   = 'ies_mc_fuerza_alumno_v1';
+    const KEY_PRUEBAS  = 'ies_mc_fuerza_pruebas_v1';
+    const KEY_SESIONES = 'ies_mc_fuerza_sesiones_v1';
+
+    function guardarLocal(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); }
+      catch (e) { console.error('Error guardando', e); }
+    }
+
+    function leerLocal(key, porDefecto) {
+      try {
+        const v = localStorage.getItem(key);
+        return v ? JSON.parse(v) : porDefecto;
+      } catch (e) {
+        console.error('Error leyendo', e);
+        return porDefecto;
+      }
+    }
+
+    function formatoFechaCorta(fechaStr) {
+      if (!fechaStr) return '';
+      const d = new Date(fechaStr);
+      if (isNaN(d.getTime())) return fechaStr;
+      return d.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit' });
+    }
+
+    // ===== ALUMNO =====
+    function cargarAlumno() {
+      const a = leerLocal(KEY_ALUMNO, {
+        nombre: '',
+        curso: '',
+        sexo: '',
+        deporte: ''
+      });
+
+      document.getElementById('alumno-nombre').value  = a.nombre || '';
+      document.getElementById('alumno-curso').value   = a.curso || '';
+      document.getElementById('alumno-sexo').value    = a.sexo || '';
+      document.getElementById('alumno-deporte').value = a.deporte || '';
+
+      document.getElementById('hdr-nombre').textContent = a.nombre || '—';
+      document.getElementById('hdr-curso').textContent  = a.curso || '—';
+      document.getElementById('chip-nombre').textContent= a.nombre || '—';
+      document.getElementById('chip-curso').textContent = a.curso || '—';
+      document.getElementById('chip-deporte').textContent = a.deporte || '—';
+
+      actualizarEstadoCabecera();
+    }
+
+    function guardarAlumnoAuto() {
+      const a = {
+        nombre: document.getElementById('alumno-nombre').value.trim(),
+        curso: document.getElementById('alumno-curso').value.trim(),
+        sexo: document.getElementById('alumno-sexo').value,
+        deporte: document.getElementById('alumno-deporte').value.trim()
+      };
+      guardarLocal(KEY_ALUMNO, a);
+
+      document.getElementById('hdr-nombre').textContent = a.nombre || '—';
+      document.getElementById('hdr-curso').textContent  = a.curso || '—';
+      document.getElementById('chip-nombre').textContent= a.nombre || '—';
+      document.getElementById('chip-curso').textContent = a.curso || '—';
+      document.getElementById('chip-deporte').textContent = a.deporte || '—';
+
+      actualizarEstadoCabecera();
+    }
+
+    // ===== PRUEBAS INICIALES / FINALES =====
+    function cargarPruebas() {
+      const p = leerLocal(KEY_PRUEBAS, {
+        inicial: null,
+        final: null
+      });
+
+      if (p.inicial) {
+        document.getElementById('pi-fecha').value      = p.inicial.fecha || '';
+        document.getElementById('pi-flexiones').value  = p.inicial.flexiones ?? '';
+        document.getElementById('pi-sentadillas').value= p.inicial.sentadillas ?? '';
+        document.getElementById('pi-plancha').value    = p.inicial.plancha ?? '';
+        document.getElementById('pi-salto').value      = p.inicial.salto ?? '';
+      }
+
+      if (p.final) {
+        document.getElementById('pf-fecha').value      = p.final.fecha || '';
+        document.getElementById('pf-flexiones').value  = p.final.flexiones ?? '';
+        document.getElementById('pf-sentadillas').value= p.final.sentadillas ?? '';
+        document.getElementById('pf-plancha').value    = p.final.plancha ?? '';
+        document.getElementById('pf-salto').value      = p.final.salto ?? '';
+      }
+
+      renderComparativa(p);
+      actualizarEstadoCabecera();
+    }
+
+    function guardarPruebasIniciales(event) {
+      event.preventDefault();
+      const p = leerLocal(KEY_PRUEBAS, { inicial: null, final: null });
+
+      p.inicial = {
+        fecha: document.getElementById('pi-fecha').value || new Date().toISOString().slice(0,10),
+        flexiones: Number(document.getElementById('pi-flexiones').value) || 0,
+        sentadillas: Number(document.getElementById('pi-sentadillas').value) || 0,
+        plancha: Number(document.getElementById('pi-plancha').value) || 0,
+        salto: Number(document.getElementById('pi-salto').value) || 0
+      };
+
+      guardarLocal(KEY_PRUEBAS, p);
+      renderComparativa(p);
+      actualizarEstadoCabecera();
+      alert('Pruebas iniciales guardadas.');
+    }
+
+    function guardarPruebasFinales(event) {
+      event.preventDefault();
+      const p = leerLocal(KEY_PRUEBAS, { inicial: null, final: null });
+
+      p.final = {
+        fecha: document.getElementById('pf-fecha').value || new Date().toISOString().slice(0,10),
+        flexiones: Number(document.getElementById('pf-flexiones').value) || 0,
+        sentadillas: Number(document.getElementById('pf-sentadillas').value) || 0,
+        plancha: Number(document.getElementById('pf-plancha').value) || 0,
+        salto: Number(document.getElementById('pf-salto').value) || 0
+      };
+
+      guardarLocal(KEY_PRUEBAS, p);
+      renderComparativa(p);
+      actualizarEstadoCabecera();
+      alert('Pruebas finales guardadas. Mira la comparativa.');
+    }
+
+    function renderComparativa(p) {
+      const cont = document.getElementById('comparativa-list');
+      if (!p || !p.inicial || !p.final) {
+        cont.innerHTML = '<div class="muted">Necesitas tener guardadas las pruebas iniciales y finales.</div>';
+        return;
+      }
+
+      function fila(nombre, clave, unidad) {
+        const ini = Number(p.inicial[clave] ?? 0);
+        const fin = Number(p.final[clave] ?? 0);
+        const dif = fin - ini;
+        const pct = ini > 0 ? ((dif / ini) * 100).toFixed(1) : '—';
+
+        const signo = dif > 0 ? '+' : '';
+        const color =
+          dif > 0 ? 'style="color:#22c55e;"' :
+          dif < 0 ? 'style="color:#ef4444;"' : '';
+
+        return `
+          <tr>
+            <td>${nombre}</td>
+            <td>${ini} ${unidad}</td>
+            <td>${fin} ${unidad}</td>
+            <td ${color}>${signo}${dif} ${unidad}</td>
+            <td ${color}>${pct === '—' ? '—' : signo + pct + ' %'}</td>
+          </tr>
+        `;
+      }
+
+      cont.innerHTML = `
+        <div class="log-detail">
+          <div class="log-detail-title">
+            Cambios desde ${formatoFechaCorta(p.inicial.fecha)} hasta ${formatoFechaCorta(p.final.fecha)}
+          </div>
+          <table class="exercise-table" style="margin-top:4px;font-size:0.76rem;">
+            <thead>
+              <tr>
+                <th>Prueba</th>
+                <th>Inicial</th>
+                <th>Final</th>
+                <th>Diferencia</th>
+                <th>% cambio</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${fila('Flexiones', 'flexiones', 'rep')}
+              ${fila('Sentadillas 30&quot;', 'sentadillas', 'rep')}
+              ${fila('Plancha', 'plancha', 's')}
+              ${fila('Salto horizontal', 'salto', 'cm')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function actualizarEstadoCabecera() {
+      const p = leerLocal(KEY_PRUEBAS, { inicial: null, final: null });
+      let txt = 'falta pruebas iniciales';
+      if (p.inicial && !p.final) txt = 'en programa (falta pruebas finales)';
+      if (p.inicial && p.final)  txt = 'programa completado';
+      document.getElementById('hdr-estado').textContent = txt;
+    }
+
+    // ===== GENERACIÓN ALEATORIA DE SESIONES =====
+    function pickNombre(ej) {
+      if (Array.isArray(ej.nombre)) {
+        const idx = Math.floor(Math.random() * ej.nombre.length);
+        return ej.nombre[idx];
+      }
+      return ej.nombre;
+    }
+
+    function pickAlgunos(array, n) {
+      const a = [...array];
+      const resultado = [];
+      const total = Math.min(n, a.length);
+      for (let i = 0; i < total; i++) {
+        const idx = Math.floor(Math.random() * a.length);
+        resultado.push(a[idx]);
+        a.splice(idx, 1);
+      }
+      return resultado;
+    }
+
+    function factorNivel(nivel) {
+      if (nivel === 'basico') return 0.8;
+      if (nivel === 'avanzado') return 1.3;
+      return 1.0; // medio
+    }
+
+    // Pool de ejercicios por tipo (A/B/C) y bloque
+    const poolEjercicios = {
+      A: { // Empuje / tronco superior
+        calentamiento: [
+          { nombre: ['Movilidad hombros + círculos de brazos'], seriesBase: 1, reps: '8–10 mov.' },
+          { nombre: ['Jumping jacks', 'Skipping suave'], seriesBase: 1, reps: '30–40 s' },
+          { nombre: ['Rotaciones de tronco + brazos arriba'], seriesBase: 1, reps: '8–10 mov.' }
+        ],
+        principal: [
+          { nombre: ['Flexiones apoyando rodillas', 'Flexiones inclinadas en banco'], seriesBase: 3, reps: '8–15' },
+          { nombre: ['Flexiones normales', 'Flexiones con manos estrechas'], seriesBase: 3, reps: '6–12' },
+          { nombre: ['Fondos en banco', 'Fondos entre dos bancos'], seriesBase: 3, reps: '8–12' },
+          { nombre: ['Plancha frontal'], seriesBase: 3, reps: '20–40 s' },
+          { nombre: ['Plancha con apoyo en manos'], seriesBase: 3, reps: '15–30 s' },
+          { nombre: ['Pase del oso (bear crawl)'], seriesBase: 2, reps: '10–15 m' }
+        ],
+        extra: [
+          { nombre: ['Flexiones pike (hombros)', 'Flexiones declinadas'], seriesBase: 2, reps: '6–10' },
+          { nombre: ['Plancha con toque de hombro'], seriesBase: 2, reps: '10–16 toques' }
+        ]
+      },
+      B: { // Piernas / core
+        calentamiento: [
+          { nombre: ['Trote suave en el sitio'], seriesBase: 1, reps: '30–40 s' },
+          { nombre: ['Movilidad de cadera y tobillos'], seriesBase: 1, reps: '8–10 mov.' },
+          { nombre: ['Sentadillas muy suaves'], seriesBase: 1, reps: '10–12' }
+        ],
+        principal: [
+          { nombre: ['Sentadilla al aire'], seriesBase: 3, reps: '12–20' },
+          { nombre: ['Sentadilla con salto suave'], seriesBase: 3, reps: '8–10' },
+          { nombre: ['Zancadas hacia delante', 'Zancadas hacia atrás'], seriesBase: 3, reps: '8–12 c/pierna' },
+          { nombre: ['Puente de glúteo'], seriesBase: 3, reps: '12–20' },
+          { nombre: ['Plancha lateral'], seriesBase: 2, reps: '15–30 s/lado' },
+          { nombre: ['Dead bug (core)'], seriesBase: 2, reps: '10–14 rep' },
+          { nombre: ['Bird dog'], seriesBase: 2, reps: '10–14 rep' }
+        ],
+        extra: [
+          { nombre: ['Saltos a la comba suaves'], seriesBase: 2, reps: '20–40 s' },
+          { nombre: ['Sentadilla isométrica en pared'], seriesBase: 2, reps: '20–40 s' }
+        ]
+      },
+      C: { // Tirón / cuerpo completo
+        calentamiento: [
+          { nombre: ['Jumping jacks', 'Paso lateral rápido'], seriesBase: 1, reps: '30–40 s' },
+          { nombre: ['Movilidad de columna + brazos'], seriesBase: 1, reps: '8–10 mov.' }
+        ],
+        principal: [
+          { nombre: ['Remo invertido en barra', 'Remo en mesa robusta (cuerpo bajo)'], seriesBase: 3, reps: '6–10' },
+          { nombre: ['Remo con mochila (agarre neutro)'], seriesBase: 3, reps: '8–12' },
+          { nombre: ['Flexiones'], seriesBase: 3, reps: '8–15' },
+          { nombre: ['Sentadilla con salto controlado'], seriesBase: 3, reps: '8–10' },
+          { nombre: ['Burpee simplificado (sin flexión completa)'], seriesBase: 2, reps: '6–10' },
+          { nombre: ['Plancha + hollow hold'], seriesBase: 3, reps: '20–30 s' }
+        ],
+        extra: [
+          { nombre: ['Escaladores (mountain climbers)'], seriesBase: 2, reps: '20–30 rep' },
+          { nombre: ['Jumping lunges (zancadas con salto)'], seriesBase: 2, reps: '6–10 c/pierna' }
+        ]
+      }
+    };
+
+    function generarSesionActual() {
+      const tipo  = document.getElementById('sesion-tipo').value;
+      const nivel = document.getElementById('sesion-nivel').value;
+      const bloque = poolEjercicios[tipo];
+
+      const cont = document.getElementById('plan-contenido');
+
+      const resumen = {
+        A: 'Empuje y tronco superior (pecho, tríceps, hombro, core).',
+        B: 'Piernas y core (glúteos, cuádriceps, abdomen).',
+        C: 'Tirón y cuerpo completo (espalda, piernas, core).'
+      }[tipo] || '';
+
+      document.getElementById('plan-resumen').textContent =
+        `Sesión ${tipo} · ${resumen} · Nivel ${nivel.toUpperCase()}. Si ves que es demasiado, recorta 1 serie.`;
+
+      if (!bloque) {
+        cont.innerHTML = '<div class="muted">Sin ejercicios definidos para este tipo.</div>';
+        return;
+      }
+
+      const f = factorNivel(nivel);
+
+      const cal = pickAlgunos(bloque.calentamiento || [], 2);
+      let numPrincipal = 3;
+      if (nivel === 'medio') numPrincipal = 4;
+      if (nivel === 'avanzado') numPrincipal = 5;
+      const prin = pickAlgunos(bloque.principal || [], numPrincipal);
+      const extra = (nivel !== 'basico' && bloque.extra && bloque.extra.length)
+        ? pickAlgunos(bloque.extra, 1)
+        : [];
+
+      const filas = [];
+
+      function addSectionHeader(texto) {
+        filas.push(`
+          <tr class="exercise-section-row">
+            <td colspan="4"><em>${texto}</em></td>
+          </tr>
+        `);
+      }
+
+      function addEjercicios(lista) {
+        lista.forEach(e => {
+          let series = Math.round((e.seriesBase || 1) * f);
+          if (series < 1) series = 1;
+          if (series > 5) series = 5;
+
+          const nombre = pickNombre(e);
+
+          filas.push(`
+            <tr>
+              <td><div class="exercise-name">${nombre}</div></td>
+              <td>${series}</td>
+              <td>${e.reps || '-'}</td>
+              <td>30–60 s</td>
+            </tr>
+          `);
+        });
+      }
+
+      if (cal.length) {
+        addSectionHeader('Calentamiento');
+        addEjercicios(cal);
+      }
+
+      if (prin.length) {
+        addSectionHeader('Bloque principal');
+        addEjercicios(prin);
+      }
+
+      if (extra.length) {
+        addSectionHeader('Extra (opcional)');
+        addEjercicios(extra);
+      }
+
+      cont.innerHTML = `
+        <table class="exercise-table">
+          <thead>
+            <tr>
+              <th>Ejercicio</th>
+              <th>Series</th>
+              <th>Reps / tiempo</th>
+              <th>Descanso</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filas.join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    // ===== SESIONES: REGISTRO =====
+    function obtenerSesiones() {
+      return leerLocal(KEY_SESIONES, []);
+    }
+    function guardarSesiones(s) { guardarLocal(KEY_SESIONES, s); }
+
+    function guardarSesion(event) {
+      event.preventDefault();
+      const hoy = new Date();
+      const fechaISO = hoy.toISOString().slice(0,10);
+
+      const tipo  = document.getElementById('sesion-tipo').value;
+      const nivel = document.getElementById('sesion-nivel').value;
+      const energia = Number(document.getElementById('sesion-energia').value);
+      const rpe     = Number(document.getElementById('sesion-rpe').value);
+      const cumplimiento = document.getElementById('sesion-cumplimiento').value;
+
+      const sesion = {
+        fecha: fechaISO,
+        tipo,
+        nivel,
+        energia,
+        rpe,
+        cumplimiento
+      };
+
+      const sesiones = obtenerSesiones();
+      sesiones.push(sesion);
+      guardarSesiones(sesiones);
+      renderSesiones();
+      actualizarResumenSesiones6S();
+      alert('Sesión registrada.');
+
+      document.getElementById('form-sesion').reset();
+      document.getElementById('sesion-energia').value = 6;
+      document.getElementById('sesion-rpe').value = 7;
+      document.getElementById('sesion-energia-valor').textContent = '6';
+      document.getElementById('sesion-rpe-valor').textContent = '7';
+    }
+
+    function renderSesiones() {
+      const cont = document.getElementById('log-list');
+      const sesiones = obtenerSesiones();
+      if (!sesiones.length) {
+        cont.innerHTML = '<div class="muted">Sin sesiones aún. Empieza esta semana.</div>';
+        return;
+      }
+      sesiones.sort((a,b) => (a.fecha < b.fecha ? 1 : -1));
+      cont.innerHTML = '';
+
+      sesiones.forEach((s) => {
+        const div = document.createElement('div');
+        div.className = 'log-item';
+
+        const header = document.createElement('div');
+        header.className = 'log-header';
+        header.innerHTML =
+          `<span>${formatoFechaCorta(s.fecha)} · Sesión ${s.tipo}</span>` +
+          `<span>${s.nivel}</span>`;
+        div.appendChild(header);
+
+        const meta1 = document.createElement('div');
+        meta1.className = 'log-meta';
+        meta1.textContent =
+          `Energía ${s.energia}/10 · RPE ${s.rpe}/10 · ${s.cumplimiento}`;
+        div.appendChild(meta1);
+
+        cont.appendChild(div);
+      });
+    }
+
+    function actualizarResumenSesiones6S() {
+      const sesiones = obtenerSesiones();
+      const hoy = new Date().getTime();
+      const ms42 = 42 * 24 * 60 * 60 * 1000; // 6 semanas
+      const hace42 = hoy - ms42;
+
+      const ult42 = sesiones.filter(s => {
+        const t = new Date(s.fecha).getTime();
+        return !isNaN(t) && t >= hace42;
+      });
+
+      const entrenos = ult42.filter(s => s.cumplimiento !== 'no-entreno').length;
+      document.getElementById('resumen-sesiones-6s').textContent =
+        `${entrenos} sesiones en 6 semanas`;
+
+      // barra de progreso (objetivo 18 sesiones)
+      const objetivo = 18;
+      const porcentaje = Math.max(0, Math.min(100, (entrenos / objetivo) * 100));
+      const barra = document.getElementById('progreso-barra');
+      if (barra) barra.style.width = porcentaje + '%';
+    }
+
+    function resetSesiones() {
+      if (!confirm('¿Seguro que quieres borrar todas las sesiones guardadas?')) return;
+      localStorage.removeItem(KEY_SESIONES);
+      guardarSesiones([]);
+      renderSesiones();
+      actualizarResumenSesiones6S();
+    }
+
+    // ===== FECHA Y SLIDERS =====
+    function initFechaHoy() {
+      const hoy = new Date();
+      const opciones = { weekday: 'short', day: '2-digit', month: 'short' };
+      document.getElementById('hoy-fecha').textContent =
+        hoy.toLocaleDateString('es-ES', opciones);
+    }
+
+    function initSliders() {
+      const ene = document.getElementById('sesion-energia');
+      const eneVal = document.getElementById('sesion-energia-valor');
+      ene.addEventListener('input', () => eneVal.textContent = ene.value);
+
+      const rpe = document.getElementById('sesion-rpe');
+      const rpeVal = document.getElementById('sesion-rpe-valor');
+      rpe.addEventListener('input', () => rpeVal.textContent = rpe.value);
+    }
+
+    // ===== INIT =====
+    document.addEventListener('DOMContentLoaded', () => {
+      // Datos alumno
+      cargarAlumno();
+      ['alumno-nombre','alumno-curso','alumno-sexo','alumno-deporte']
+        .forEach(id => {
+          document.getElementById(id).addEventListener('change', guardarAlumnoAuto);
+        });
+
+      // Pruebas
+      cargarPruebas();
+      document.getElementById('form-pruebas-iniciales')
+        .addEventListener('submit', guardarPruebasIniciales);
+      document.getElementById('form-pruebas-finales')
+        .addEventListener('submit', guardarPruebasFinales);
+
+      // Sesión fuerza (generador aleatorio)
+      initFechaHoy();
+      initSliders();
+      document.getElementById('sesion-tipo')
+        .addEventListener('change', generarSesionActual);
+      document.getElementById('sesion-nivel')
+        .addEventListener('change', generarSesionActual);
+      document.getElementById('btn-generar-sesion')
+        .addEventListener('click', generarSesionActual);
+      generarSesionActual();
+
+      // Registro sesiones
+      document.getElementById('form-sesion')
+        .addEventListener('submit', guardarSesion);
+
+      document.getElementById('btn-reset-sesiones')
+        .addEventListener('click', resetSesiones);
+
+      renderSesiones();
+      actualizarResumenSesiones6S();
+    });
+  </script>
+</body>
+</html>
